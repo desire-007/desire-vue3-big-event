@@ -1,6 +1,6 @@
 import axios from 'axios'
 import router from '@/router'
-import { useUserStore } from '@/stores'
+import { useUserStore } from '@/stores/user'
 import { ElMessage } from 'element-plus'
 const baseURL = 'http://big-event-vue-api-t.itheima.net'
 

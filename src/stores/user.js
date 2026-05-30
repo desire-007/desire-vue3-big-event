@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
+import { getUserInfo } from '@/api/user'
 
 export const useUserStore = defineStore(
   'user',
@@ -11,7 +12,19 @@ export const useUserStore = defineStore(
     const removeToken = () => {
       token.value = ''
     }
+    const userInfo = ref({})
+    const reuserInfo = (obj) => {
+      userInfo.value = obj
+    }
+    const setUserInfo = async () => {
+      const res = await getUserInfo()
+      // console.log(res)
+      userInfo.value = res.data.data
+    }
     return {
+      setUserInfo,
+      userInfo,
+      reuserInfo,
       token,
       setToken,
       removeToken
